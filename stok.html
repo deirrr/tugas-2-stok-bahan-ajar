@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stok Buku</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app" class="page-wrapper">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Sistem Buku UT</div>
+          <div class="topbar-user" v-if="nimAktif">
+            Login sebagai: {{ namaAktif }} (NIM: {{ nimAktif }})
+          </div>
+          <div class="topbar-user" v-else>Belum login</div>
+        </div>
+        <div class="topbar-nav">
+          <a href="index.html">Beranda</a>
+          <a href="stok.html">Stok Buku</a>
+          <a href="tracking.html">Tracking Paket</a>
+          <button
+            v-if="nimAktif"
+            class="btn btn-logout"
+            type="button"
+            @click="logout"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="container">
+          <div class="sort-bar">
+            <span>urutkan:</span>
+            <button class="btn btn-sort" type="button" @click="toggleSortJudul">
+              Judul {{ sortLabel }}
+            </button>
+          </div>
+
+          <h1>Daftar Stok Buku</h1>
+
+          <div class="card-grid">
+            <!-- <div class="book-card" v-for="b in stok" :key="b.kode"> -->
+            <div class="book-card" v-for="b in sortedStok" :key="b.kode">
+              <div class="book-cover-wrap">
+                <img
+                  class="book-cover"
+                  :alt="b.judul"
+                  :src="'images/cover-buku/' + b.kode + '.jpg'"
+                  @error="onCoverError"
+                />
+              </div>
+
+              <div class="book-info">
+                <div class="book-title">{{ b.judul }}</div>
+                <div class="book-sub">
+                  <span class="book-code">{{ b.kode }}</span> •
+                  <span class="book-kategori">{{ b.kategori }}</span>
+                </div>
+                <div class="book-meta">
+                  <div>UPBJJ: {{ b.upbjj }}</div>
+                  <div>Rak: {{ b.lokasiRak }}</div>
+                </div>
+                <div class="book-stock">
+                  <span>Qty: {{ b.qty }}</span>
+                  <span>Safety: {{ b.safety }}</span>
+                </div>
+                <div class="book-price">
+                  Rp {{ b.harga.toLocaleString('id-ID') }}
+                </div>
+                <div class="book-note">
+                  <span v-html="b.catatanHTML"></span>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="stok.length === 0">Belum ada data stok.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">Demo Sistem Buku UT – Stok Buku (Card View)</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/stok-app.js"></script>
+  </body>
+</html>

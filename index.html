@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Beranda Sistem Buku</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app" class="page-wrapper">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Sistem Buku UT</div>
+          <div class="topbar-user" v-if="nimAktif">
+            Login sebagai: {{ namaAktif }} (NIM: {{ nimAktif }})
+          </div>
+          <div class="topbar-user" v-else>Belum login</div>
+        </div>
+        <div class="topbar-nav">
+          <a href="index.html">Beranda</a>
+          <a href="stok.html">Stok Buku</a>
+          <a href="tracking.html">Tracking Paket</a>
+          <button
+            v-if="nimAktif"
+            class="btn btn-logout"
+            type="button"
+            @click="logout"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="container">
+          <h1>Beranda Sistem Buku UT</h1>
+          <p style="margin-top: 10px">
+            Selamat datang di sistem sederhana untuk manajemen stok buku dan
+            tracking paket. Gunakan menu di atas untuk:
+          </p>
+          <ul style="margin-top: 8px; margin-left: 18px; font-size: 14px">
+            <li>Melihat daftar stok buku di halaman Stok Buku</li>
+            <li>
+              Melihat daftar paket dan status kirim di halaman Tracking Paket
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">Demo Sistem Buku UT – Beranda</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/index-app.js"></script>
+  </body>
+</html>

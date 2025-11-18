@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tracking Paket</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app" class="page-wrapper">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Sistem Buku UT</div>
+          <div class="topbar-user" v-if="nimAktif">
+            Login sebagai: {{ namaAktif }} (NIM: {{ nimAktif }})
+          </div>
+          <div class="topbar-user" v-else>Belum login</div>
+        </div>
+        <div class="topbar-nav">
+          <a href="index.html">Beranda</a>
+          <a href="stok.html">Stok Buku</a>
+          <a href="tracking.html">Tracking Paket</a>
+          <button
+            v-if="nimAktif"
+            class="btn btn-logout"
+            type="button"
+            @click="logout"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="container">
+          <h1>Tracking Paket Buku</h1>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Paket</th>
+                  <th>Nama Paket</th>
+                  <th>Isi (Kode Buku)</th>
+                  <th>Tujuan UPBJJ</th>
+                  <th>Metode</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="p in filteredPaket" :key="p.kode">
+                  <td>{{ p.kode }}</td>
+                  <td>{{ p.nama }}</td>
+                  <td>
+                    <ul style="margin-left: 18px">
+                      <li v-for="kode in p.isi" :key="kode">{{ kode }}</li>
+                    </ul>
+                  </td>
+                  <td>{{ p.tujuanUpbjj }}</td>
+                  <td>{{ p.metodePengiriman }}</td>
+                  <td>{{ p.harga.toLocaleString('id-ID') }}</td>
+                  <td>{{ p.status }}</td>
+                </tr>
+                <tr v-if="filteredPaket.length === 0">
+                  <td colspan="7">Belum ada paket untuk anda.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">Demo Sistem Buku UT – Tracking Paket</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/tracking-app.js"></script>
+  </body>
+</html>
